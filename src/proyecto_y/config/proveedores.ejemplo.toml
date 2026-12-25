@@ -1,0 +1,87 @@
+# Proveedores de Proyecto Y.
+# Si estas leyendo esto en tu propio proveedores.toml, editalo sin miedo.
+# Las claves NO van aqui: se guardan en el Credential Manager de Windows,
+# bajo el servicio "proyecto_y" y el id del proveedor como usuario.
+# Los nombres de modelo de abajo son ilustrativos: comprueba en cada
+# proveedor cual es su catalogo vigente antes de copiarlos tal cual.
+
+[[proveedor]]
+id            = "local"
+tipo          = "ollama"
+modelo        = "qwen3.5:9b"
+context_limit = 32768
+
+[[proveedor]]
+id               = "anthropic"
+tipo             = "anthropic"
+modelo           = "claude-sonnet-4-5"
+context_limit    = 200000
+cost_per_mtok_in = 3.0
+cost_per_mtok_out = 15.0
+
+[[proveedor]]
+id                = "openai"
+tipo              = "openai_compatible"
+base_url          = "https://api.openai.com/v1"
+modelo            = "gpt-5"
+context_limit     = 400000
+reasoning_effort  = "none"
+
+# Puerta de escape: OpenRouter proxea cientos de modelos de decenas de
+# proveedores detras de un API compatible con OpenAI. Anadir uno nuevo es
+# anadir un bloque como este, sin tocar codigo.
+[[proveedor]]
+id            = "openrouter"
+tipo          = "openai_compatible"
+base_url      = "https://openrouter.ai/api/v1"
+modelo        = "google/gemini-2.5-pro"
+context_limit = 1000000
+
+# Las secciones de abajo son OPCIONALES y van comentadas: sin ellas todo
+# funciona con los defectos. Quita la almohadilla de las lineas que quieras.
+
+# El toque personal. Sin esto, el asistente se llama "el asistente" y no
+# lleva tono; lo demas de su identidad va fijo en el codigo y no se toca aqui.
+# [asistente]
+# nombre = "Nova"       # como se presenta
+# tono   = "directo"    # una linea de estilo, y nada mas
+
+# La consulta al modelo experto. Sin consultor no hay a quien consultar y el
+# turno se queda entero en casa.
+# [delegacion]
+# consultor            = "anthropic"   # a quien se pregunta: un id de arriba
+# consulta_contexto    = "pregunta"    # que sale: "pregunta", "reciente" o "todo"
+# consulta_herramienta = "no"          # "si": el local puede consultar por su cuenta
+
+# La memoria del asistente: recuerdos editables en el sistema del modelo local
+# y busqueda en el historial de conversaciones. Nada de esto llega a un remoto.
+# [memoria]
+# activa         = true       # false: nada de esto existe, comportamiento de hoy
+# embeddings     = "bge-m3"   # modelo de Ollama; descargalo con `ollama pull bge-m3`
+# fragmentos     = 4          # rondas de historial por turno, de 0 a 10
+# tope_recuerdos = 2000       # caracteres de memoria en el sistema, de 400 a 8000
+
+# Las carpetas del usuario en el indice del asistente: se buscan solas en cada
+# turno y el modelo local puede rebuscar con buscar_documentos y leer_documento.
+# Cada carpeta necesita ademas la concesion "siempre" del Guardian de permisos.
+# Nada de esto llega a un remoto.
+# [documentos]
+# activa      = true          # false: nada de esto existe, comportamiento de hoy
+# trozos      = 3             # trozos de documento por turno, de 0 a 10
+# carpetas    = ['C:\Users\tu_usuario\Documentos']   # rutas absolutas; vacia por defecto
+#               # comillas SIMPLES: en TOML son las que no escapan la barra
+# extensiones = [".md", ".txt", ".rst", ".pdf", ".py", ".toml", ".json", ".csv"]
+# tope_mb     = 10            # tamano maximo de fichero indexado, de 1 a 100
+
+# Servidores MCP: herramientas de otros programas (por ejemplo, la busqueda de
+# otro RAG). Un bloque por servidor; se lanza como proceso propio y habla por
+# stdio. La primera vez que se use, el asistente pide permiso, y vuelve a
+# pedirlo si cambian el comando o las herramientas.
+# [[mcp]]
+# id      = "mi_rag"          # letras, digitos y guion bajo; sin "__"
+# command = 'C:\ruta\a\mi_rag\.venv\Scripts\python.exe'
+# args    = ["-m", "mi_rag.servidor_mcp"]
+# cwd     = 'C:\ruta\a\mi_rag'
+# sale    = false             # true (por defecto): lo que se le manda sale del
+#                             # equipo y pasa antes por la frontera de privacidad
+# timeout_arranque = 60.0     # segundos; subelo si carga un modelo al arrancar

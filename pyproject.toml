@@ -1,0 +1,106 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "proyecto-y"
+version = "0.1.0"
+description = "Asistente personal de escritorio para Windows con orquestacion local y delegacion"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = "MIT"
+license-files = ["LICENSE"]
+
+dependencies = [
+    # LGPL. PyQt6 es GPL y no encaja con la licencia MIT.
+    "PySide6>=6.8",
+    "httpx>=0.28",
+    "keyring>=25.0",
+    "mcp>=2.1,<3",
+    # BSD. PyMuPDF es AGPL.
+    "pypdf>=6,<7",
+    "Pygments>=2.18,<3",
+    "sqlite-vec>=0.1.9,<0.2",
+    "tzdata>=2024.1",
+    "tzlocal>=5.2",
+    "windows-toasts>=1.3; sys_platform == 'win32'",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+    "pytest-qt>=4.4",
+    "pytest-timeout>=2.3",
+    "ruff>=0.8",
+    "mypy>=1.13",
+]
+
+# No añadir onnxruntime-directml: rompe Kokoro.
+voz = [
+    "faster-whisper>=1.2,<2",
+    "piper-tts>=1.8,<2",
+    "kokoro-onnx>=0.6,<1",
+    "winrt-runtime>=3.2; sys_platform == 'win32'",
+    "winrt-Windows.Foundation>=3.2; sys_platform == 'win32'",
+    "winrt-Windows.Foundation.Collections>=3.2; sys_platform == 'win32'",
+    "winrt-Windows.Media.Core>=3.2; sys_platform == 'win32'",
+    "winrt-Windows.Media.SpeechSynthesis>=3.2; sys_platform == 'win32'",
+    "winrt-Windows.Storage.Streams>=3.2; sys_platform == 'win32'",
+]
+
+[project.scripts]
+proyecto-y = "proyecto_y.app.main:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/proyecto_y"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers -m 'not integration'"
+markers = [
+    "integration: requiere red o un servidor local; excluida por defecto",
+]
+asyncio_mode = "auto"
+qt_api = "pyside6"
+# Corta una prueba colgada.
+timeout = 60
+
+[tool.ruff]
+line-length = 120
+src = ["src", "tests"]
+target-version = "py312"
+# ruff intentaría formatear el código de los documentos.
+extend-exclude = ["docs"]
+
+[tool.ruff.lint]
+select = [
+    "E", "F", "W",
+    "I",
+    "UP",
+    "B",
+    "SIM",
+    "TID",
+    "RUF",
+]
+
+# Se usan a propósito en el texto de la interfaz.
+allowed-confusables = ["‹", "›", "×"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+mypy_path = "src"
+files = ["src/proyecto_y", "scripts"]
+strict = true
+warn_unreachable = true
+
+[[tool.mypy.overrides]]
+module = "sqlite_vec"
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["pygments", "pygments.*"]
+ignore_missing_imports = true

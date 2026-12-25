@@ -1,0 +1,97 @@
+/* tema: Sobrio · version: 1 */
+
+QMainWindow, QDialog { background: #1e1f22; }
+QWidget { color: #e3e5e8; }
+QToolTip { color: #e3e5e8; background: #2b2d31; border-color: #3a3d43; }
+QSplitter::handle { background: #2a2c30; }
+
+#sidebar { background: #18191b; }
+#brand { color: #e3e5e8; }
+ConversationListView::item { color: #d5d8dc; }
+ConversationListView::item:hover { background: #242629; }
+ConversationListView::item:selected { background: #2c2f34; color: #f1f2f4; }
+ConversationListView::item:disabled { color: #8d949d; }
+#emptyConversations { color: #8d949d; }
+QPushButton#emptyNewButton { color: #e3e5e8; background: #26282c; border-color: #3a3d43; }
+QPushButton#emptyNewButton:hover { background: #2e3035; }
+QPushButton#emptyNewButton:pressed { background: #33363b; }
+QPushButton#emptyNewButton:disabled { color: #5d636b; border-color: #2e3035; }
+#sidebarFooter { border-top: 1px solid #2a2c30; }
+QToolButton[plano="true"]:hover { background: #2a2c30; }
+QToolButton[plano="true"]:pressed { background: #33363b; }
+QToolButton[plano="true"]:checked { background: #253553; }
+IconButton {
+    qproperty-iconColor: #a2a9b1; qproperty-activeIconColor: #eceef1;
+    qproperty-markedIconColor: #6d9eff; qproperty-offIconColor: #52575e;
+}
+ConversationListView {
+    qproperty-markColor: #8d949d; qproperty-newColor: #6d9eff;
+    qproperty-chosenMarkColor: #f1f2f4;
+}
+
+#chatPanel { background: #1e1f22; }
+#chatHeader { background: #1e1f22; border-bottom: 1px solid #26282c; }
+#conversationTitle { color: #e3e5e8; }
+QLabel#notice, QLabel#voiceNotice, QLabel#themeNotice {
+    background: #332a14; color: #f3dfae; border-color: #5a4a22;
+}
+QPushButton#noticeButton { color: #e3e5e8; background: #26282c; border-color: #3a3d43; }
+QPushButton#noticeButton:focus { border-color: #6d9eff; }
+QPushButton#noticeButton:hover { background: #2e3035; }
+QPushButton#noticeButton:pressed { background: #33363b; }
+QPushButton#noticeButton:disabled { color: #5d636b; border-color: #2e3035; }
+
+ChatView {
+    background: #1e1f22; color: #e3e5e8;
+    selection-background-color: #34507f; selection-color: #ffffff;
+    placeholder-text-color: #9aa1aa;
+    qproperty-userBackground: #2b2d31;
+    qproperty-dimmedText: #9aa1aa;
+    qproperty-link: #7aa7ff;
+    qproperty-codeBackground: #17181a;
+    qproperty-codeBorder: #2e3035;
+    qproperty-inlineCodeBackground: #2b2d31;
+    qproperty-citationBar: #4a4e55;
+    qproperty-tableBorder: #373a40;
+    qproperty-tableHeaderBackground: #25272b;
+    qproperty-errorColor: #ff8182;
+    qproperty-highlightStyle: "github-dark";
+}
+
+StatusLine { color: #9aa1aa; qproperty-dotColor: #6d9eff; }
+
+#composer { background: #26282c; border-color: #3a3d43; }
+#composer[foco="true"] { border-color: #6d9eff; }
+#box {
+    color: #e3e5e8; placeholder-text-color: #9aa1aa;
+    selection-background-color: #34507f; selection-color: #ffffff;
+}
+#box:disabled { placeholder-text-color: #5d636b; }
+QToolButton#providerChip, QToolButton#think {
+    background: #26282c; color: #c9cdd2; border-color: #3a3d43;
+    qproperty-iconColor: #a2a9b1; qproperty-activeIconColor: #eceef1;
+    qproperty-markedIconColor: #9dbcff; qproperty-offIconColor: #52575e;
+}
+QToolButton#providerChip:hover, QToolButton#think:hover { background: #2e3035; }
+QToolButton#think:checked { background: #253553; border-color: #37507d; color: #9dbcff; }
+QToolButton#providerChip:disabled, QToolButton#think:disabled {
+    color: #5d636b; border-color: #2e3035;
+}
+QToolButton#send {
+    background: #6d9eff;
+    qproperty-iconColor: #16181b; qproperty-activeIconColor: #16181b;
+    qproperty-markedIconColor: #16181b; qproperty-offIconColor: #7a8292;
+}
+QToolButton#send:hover { background: #8ab1ff; }
+QToolButton#send:disabled { background: #3a4252; }
+QToolButton#send[estado="parar"] { background: #e3e5e8; qproperty-iconColor: #16181b; }
+QProgressBar#level { background: #33363b; }
+QProgressBar#level::chunk { background: #6d9eff; }
+
+QScrollBar::handle:vertical, QScrollBar::handle:horizontal { background: #43464c; }
+QScrollBar::handle:vertical:hover, QScrollBar::handle:horizontal:hover { background: #5a5e65; }
+
+QMenu { background: #2b2d31; color: #e3e5e8; border-color: #3a3d43; }
+QMenu::item:selected { background: #35383d; color: #ffffff; }
+QMenu::item:disabled { color: #5d636b; }
+QMenu::separator { background: #3a3d43; }
